@@ -1,0 +1,32 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "type": "cppbuild",
+            "label": "编译当前C++项目",
+            "command": "E:\\mingw64\\bin\\g++.exe",
+            "args": [
+                "-g",
+                "-std=c++17",
+                // 手动列出src下所有cpp文件，Windows cmd不支持*通配符
+                "${workspaceFolder}/src/main.cpp",
+                "${workspaceFolder}/src/test.cpp",
+                "-I",
+                "${workspaceFolder}/include",
+                "-o",
+                "${workspaceFolder}/build/main.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "MinGW编译，适配Windows cmd终端"
+        }
+    ]
+}
